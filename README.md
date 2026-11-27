@@ -23,7 +23,9 @@ Calificación = aciertos ÷ 2 (escala 0–10, un decimal).
 
 La hoja `INGLES_I_P2` se crea sola con el primer envío.
 
-Columnas: fecha, apellido paterno, apellido materno, nombre(s), semestre, carrera, aciertos, calificación, respuestas, minutos, observación, dispositivo.
+Columnas: Fecha y hora · Nombre (paterno materno nombres) · Aciertos · Calificación · Minutos · Salidas de pestaña · P1 (clave B) … P20 (clave B) · Observación.
+
+Cada celda P marca `✓ letra` (verde) o `✗ letra` (rojo) con la opción que eligió el alumno. Si la hoja `INGLES_I_P2` ya existía con otro formato, el script la renombra a `INGLES_I_P2_anterior_…` y crea una nueva.
 
 La columna **Observación** marca: envío duplicado, calificación del navegador distinta a la del servidor y tiempo menor a 3 minutos.
 

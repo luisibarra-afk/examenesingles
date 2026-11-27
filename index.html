@@ -92,6 +92,7 @@
         <li>Debes contestar los 20 reactivos para enviar.</li>
         <li>Solo puedes enviar el examen <b>una vez</b>.</li>
         <li>No recargues ni cierres la página antes de enviar.</li>
+        <li>Si sales de esta página o cambias de pestaña, queda registrado.</li>
       </ul>
     </div>
     <div class="error" id="errorRegistro"></div>
@@ -107,6 +108,7 @@
       <small id="txtProgreso">0 de 20 contestadas</small>
     </div>
     <div id="alumnoActual" class="card" style="padding:10px 14px;font-size:.9rem"></div>
+    <div id="avisoSalidas" class="estado mal oculto"></div>
     <form id="formExamen" onsubmit="return false"></form>
     <div class="error" id="errorExamen" style="text-align:right"></div>
     <div class="acciones">
@@ -261,6 +263,16 @@ function actualizarProgreso(){
   $("txtProgreso").textContent = n + " de " + PREGUNTAS.length + " contestadas";
 }
 
+/* ---------- Salidas de pestaña ---------- */
+let salidas = 0;
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden && alumno && !$("examen").classList.contains("oculto")){
+    salidas++;
+    $("avisoSalidas").classList.remove("oculto");
+    $("avisoSalidas").textContent = "Saliste de la página " + salidas + " vez/veces. Cada salida queda registrada para tu docente.";
+  }
+});
+
 window.addEventListener("beforeunload", e => {
   if(alumno && !$("examen").classList.contains("oculto")){ e.preventDefault(); e.returnValue = ""; }
 });
@@ -302,7 +314,7 @@ async function enviar(){
     paterno: alumno.paterno, materno: alumno.materno, nombres: alumno.nombres,
     respuestas: respuestas.map(r => LETRAS[r]).join(""),
     aciertosCliente: aciertos, calificacionCliente: calificacion,
-    minutos: minutos, agente: navigator.userAgent.slice(0,120)
+    minutos: minutos, salidas: salidas, agente: navigator.userAgent.slice(0,120)
   };
 
   const est = $("resEstado");
