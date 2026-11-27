@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Inglés I · Segundo Parcial · CBTis 179</title>
 <style>
@@ -307,7 +308,6 @@ async function enviar(){
   $("resCal").classList.toggle("reprob", calificacion < 6);
   $("resAciertos").textContent = aciertos + " de " + PREGUNTAS.length + " aciertos";
   window.scrollTo(0,0);
-  marcarEnviado(alumno, calificacion.toFixed(1));
 
   const datos = {
     examen: EXAMEN, semestre: SEMESTRE, carrera: CARRERA,
@@ -325,6 +325,7 @@ async function enviar(){
   }
   try{
     await fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(datos) });
+    marcarEnviado(alumno, calificacion.toFixed(1));
     est.className = "estado ok";
     est.textContent = "Calificación enviada a la lista del docente. Puedes cerrar esta página.";
   }catch(err){
