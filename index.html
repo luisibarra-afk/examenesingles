@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inglés I · Segundo Parcial · CBTis 179</title>
+<style>
+  :root{
+    --oro:#b08a2e; --oro-claro:#f4ecd8; --verde:#1f5c4d; --verde-claro:#e3efeb;
+    --tinta:#222; --gris:#6b6b6b; --borde:#d9d4c7; --rojo:#a33; --fondo:#faf8f3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.45}
+  header{background:var(--verde);color:#fff;padding:18px 16px;border-bottom:5px solid var(--oro)}
+  header .wrap{max-width:820px;margin:0 auto}
+  header h1{margin:0;font-size:1.35rem}
+  header p{margin:4px 0 0;font-size:.92rem;opacity:.9}
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px}
+  .card{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:18px;margin:16px 0}
+  .card h2{margin:0 0 12px;font-size:1.1rem;color:var(--verde)}
+  label.campo{display:block;font-size:.85rem;font-weight:600;color:var(--gris);margin:10px 0 4px}
+  input[type=text]{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--borde);border-radius:8px;text-transform:uppercase}
+  input[type=text]:focus{outline:2px solid var(--oro);border-color:var(--oro)}
+  .fijo{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .chip{background:var(--oro-claro);border:1px solid var(--oro);color:#5a4613;padding:6px 10px;border-radius:20px;font-size:.85rem;font-weight:600}
+  .instr{font-size:.9rem;color:var(--gris);margin:0}
+  .instr li{margin:3px 0}
+  button{font-size:1rem;font-weight:600;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}
+  .btn-primario{background:var(--verde);color:#fff}
+  .btn-primario:hover{background:#174a3e}
+  .btn-sec{background:#eee;color:var(--tinta)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .error{color:var(--rojo);font-size:.88rem;margin-top:8px;min-height:1.2em}
+  .progreso{position:sticky;top:0;z-index:5;background:var(--fondo);padding:10px 0;border-bottom:1px solid var(--borde)}
+  .barra{height:8px;background:#e6e1d4;border-radius:4px;overflow:hidden}
+  .barra div{height:100%;width:0;background:var(--oro);transition:width .25s}
+  .progreso small{display:block;margin-top:4px;color:var(--gris);font-size:.82rem}
+  .pregunta{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:16px;margin:14px 0}
+  .pregunta.falta{border-color:var(--rojo);box-shadow:0 0 0 2px #f3d6d6}
+  .pregunta .num{display:inline-block;background:var(--oro);color:#fff;font-weight:700;font-size:.8rem;border-radius:4px;padding:2px 8px;margin-bottom:6px}
+  .pregunta .tema{font-size:.75rem;color:var(--gris);margin-left:6px}
+  .pregunta p.enun{margin:4px 0 10px;font-size:1.02rem}
+  .opcion{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--borde);border-radius:8px;margin:6px 0;cursor:pointer;transition:background .15s}
+  .opcion:hover{background:var(--verde-claro)}
+  .opcion input{margin-top:3px;accent-color:var(--verde)}
+  .opcion.sel{background:var(--verde-claro);border-color:var(--verde)}
+  .opcion b{min-width:18px;color:var(--verde)}
+  .acciones{display:flex;justify-content:flex-end;gap:10px;margin:20px 0 40px}
+  .oculto{display:none!important}
+  .modal-fondo{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .modal{background:#fff;border-radius:12px;max-width:440px;width:100%;padding:22px}
+  .modal h3{margin:0 0 8px;color:var(--verde)}
+  .modal .acciones{margin:18px 0 0}
+  .resultado{text-align:center}
+  .resultado .cal{font-size:3.4rem;font-weight:800;color:var(--verde);margin:6px 0}
+  .resultado .cal.reprob{color:var(--rojo)}
+  .resultado .det{color:var(--gris)}
+  .estado{font-size:.88rem;margin-top:14px;padding:8px;border-radius:6px}
+  .estado.ok{background:var(--verde-claro);color:var(--verde)}
+  .estado.mal{background:#f7e3e3;color:var(--rojo)}
+  footer{text-align:center;font-size:.78rem;color:var(--gris);padding:20px 0 30px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Inglés I · Segundo Parcial</h1>
+    <p>CBTis No. 179 · Examen de opción múltiple autocalificable</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== REGISTRO ===== -->
+  <section id="registro" class="card">
+    <h2>Datos del alumno</h2>
+    <label class="campo" for="paterno">Apellido paterno</label>
+    <input type="text" id="paterno" autocomplete="off" maxlength="40">
+    <label class="campo" for="materno">Apellido materno</label>
+    <input type="text" id="materno" autocomplete="off" maxlength="40">
+    <label class="campo" for="nombres">Nombre(s)</label>
+    <input type="text" id="nombres" autocomplete="off" maxlength="60">
+    <div class="fijo">
+      <span class="chip">Semestre: 1°</span>
+      <span class="chip">Carrera: Ciberseguridad</span>
+      <span class="chip">20 reactivos</span>
+    </div>
+    <div class="card" style="margin:16px 0 0;background:var(--fondo)">
+      <ul class="instr">
+        <li>Lee cada pregunta y elige <b>una sola</b> respuesta.</li>
+        <li>Debes contestar los 20 reactivos para enviar.</li>
+        <li>Solo puedes enviar el examen <b>una vez</b>.</li>
+        <li>No recargues ni cierres la página antes de enviar.</li>
+      </ul>
+    </div>
+    <div class="error" id="errorRegistro"></div>
+    <div class="acciones" style="margin-bottom:0">
+      <button class="btn-primario" id="btnIniciar">Iniciar examen</button>
+    </div>
+  </section>
+
+  <!-- ===== EXAMEN ===== -->
+  <section id="examen" class="oculto">
+    <div class="progreso">
+      <div class="barra"><div id="barra"></div></div>
+      <small id="txtProgreso">0 de 20 contestadas</small>
+    </div>
+    <div id="alumnoActual" class="card" style="padding:10px 14px;font-size:.9rem"></div>
+    <form id="formExamen" onsubmit="return false"></form>
+    <div class="error" id="errorExamen" style="text-align:right"></div>
+    <div class="acciones">
+      <button class="btn-primario" id="btnEnviar">Enviar examen</button>
+    </div>
+  </section>
+
+  <!-- ===== RESULTADO ===== -->
+  <section id="resultado" class="card resultado oculto">
+    <h2>Resultado</h2>
+    <div id="resNombre" class="det"></div>
+    <div class="cal" id="resCal">0.0</div>
+    <div class="det" id="resAciertos"></div>
+    <div class="estado" id="resEstado">Enviando a la lista del docente…</div>
+  </section>
+
+</main>
+
+<!-- ===== MODAL CONFIRMACIÓN ===== -->
+<div class="modal-fondo oculto" id="modal">
+  <div class="modal">
+    <h3>¿Enviar examen?</h3>
+    <p id="modalTxt">Una vez enviado no podrás modificar tus respuestas.</p>
+    <div class="acciones">
+      <button class="btn-sec" id="btnCancelar">Revisar</button>
+      <button class="btn-primario" id="btnConfirmar">Sí, enviar</button>
+    </div>
+  </div>
+</div>
+
+<footer>CBTis No. 179 · Tulancingo de Bravo, Hidalgo · Inglés I</footer>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN
+   Pega aquí la URL de la implementación de Google Apps Script
+   (termina en /exec). Ver README.md.
+   ============================================================ */
+const SCRIPT_URL = "PEGA_AQUI_LA_URL_DEL_WEB_APP";
+
+const EXAMEN   = "INGLES_I_P2";
+const SEMESTRE = "1";
+const CARRERA  = "CIBERSEGURIDAD";
+
+/* Reactivos. Clave balanceada: 5 A, 5 B, 5 C, 5 D, sin patrón. */
+const PREGUNTAS = [
+  { t:"Imperativos", q:"Complete the classroom rule: \"_____ talk during the exam.\"",
+    o:["Not","Don't","No","Doesn't"] },
+  { t:"Expresiones en clase", q:"You don't understand what the teacher said. What do you say?",
+    o:["May I go to the bathroom?","How old are you?","Close the door, please.","Can you repeat that, please?"] },
+  { t:"Expresiones en clase", q:"\"_____ go to the bathroom, please?\"",
+    o:["May I","Do I","Am I","Is I"] },
+  { t:"Demostrativos", q:"\"_____ books over there are blue.\"",
+    o:["This","That","Those","These"] },
+  { t:"Artículos", q:"\"I have _____ eraser and _____ pencil in my backpack.\"",
+    o:["an / a","a / an","a / a","an / an"] },
+  { t:"Demostrativos", q:"The notebook is in your hand. You say: \"_____ is my notebook.\"",
+    o:["Those","This","These","They"] },
+  { t:"Adjetivos", q:"Choose the correct sentence.",
+    o:["The chair red is new.","The red is chair new.","Is the chair red new.","The red chair is new."] },
+  { t:"Muebles", q:"Which of these is a piece of furniture at home?",
+    o:["Ruler","Marker","Sofa","Eraser"] },
+  { t:"Verbo to be (negativo)", q:"\"She _____ a doctor. She is a teacher.\"",
+    o:["not is","isn't","aren't","don't"] },
+  { t:"Verbo to be (interrogativo)", q:"\"_____ they from Mexico?\"",
+    o:["Are","Is","Am","Do"] },
+  { t:"Preguntas yes/no", q:"\"Is Luis your classmate?\" — \"Yes, _____.\"",
+    o:["he's","he does","he is","is he"] },
+  { t:"Adjetivos posesivos", q:"\"Maria and I are sisters. _____ mother is a nurse.\"",
+    o:["Their","My","Her","Our"] },
+  { t:"Adjetivos posesivos", q:"\"Carlos has a dog. _____ dog's name is Max.\"",
+    o:["His","Her","Its","Your"] },
+  { t:"Deletreo y correo", q:"In the e-mail address ana.lopez@cbtis179.edu.mx, how do you say the symbol \"@\"?",
+    o:["dot","underscore","at","dash"] },
+  { t:"Profesiones", q:"A person who prepares food in a restaurant is a _____.",
+    o:["driver","cook","doctor","teacher"] },
+  { t:"Preguntas wh-", q:"\"_____ is your birthday?\" — \"It's in May.\"",
+    o:["Who","What","Where","When"] },
+  { t:"Orden de palabras", q:"Choose the question with the correct word order.",
+    o:["Where you are from?","Where from are you?","Where are you from?","Are where you from?"] },
+  { t:"Preposiciones de tiempo", q:"\"My English class is _____ Monday _____ 3 o'clock.\"",
+    o:["on / at","in / at","at / on","on / in"] },
+  { t:"La hora", q:"What time is it? (7:45)",
+    o:["It's a quarter past seven.","It's half past seven.","It's seven fifteen.","It's a quarter to eight."] },
+  { t:"Lugares en la comunidad", q:"\"I buy medicine at the _____.\"",
+    o:["library","pharmacy","bank","park"] }
+];
+
+/* Clave codificada (índices 0-3). Se valida también en el servidor. */
+const _K = atob("MTMwMjAxMzIxMDIzMDIxMzIwMzE=").split("").map(Number);
+
+const LETRAS = ["A","B","C","D"];
+const respuestas = new Array(PREGUNTAS.length).fill(null);
+let alumno = null, inicio = null;
+
+const $ = id => document.getElementById(id);
+const limpiar = s => s.trim().replace(/\s+/g," ").toUpperCase();
+
+function claveLocal(a){ return "p2ing1_" + [a.paterno,a.materno,a.nombres].join("_"); }
+function yaEnviado(a){ try{ return localStorage.getItem(claveLocal(a)); }catch(e){ return null; } }
+function marcarEnviado(a,v){ try{ localStorage.setItem(claveLocal(a), v); }catch(e){} }
+
+/* ---------- Registro ---------- */
+$("btnIniciar").addEventListener("click", () => {
+  const a = { paterno:limpiar($("paterno").value), materno:limpiar($("materno").value), nombres:limpiar($("nombres").value) };
+  const valido = /^[A-ZÁÉÍÓÚÜÑ' .-]{2,}$/;
+  if(!valido.test(a.paterno) || !valido.test(a.materno) || !valido.test(a.nombres)){
+    $("errorRegistro").textContent = "Escribe apellido paterno, materno y nombre(s) completos, solo con letras.";
+    return;
+  }
+  const previo = yaEnviado(a);
+  if(previo){
+    $("errorRegistro").textContent = "Este examen ya fue enviado desde este equipo. Calificación registrada: " + previo + ".";
+    return;
+  }
+  alumno = a; inicio = Date.now();
+  $("registro").classList.add("oculto");
+  $("examen").classList.remove("oculto");
+  $("alumnoActual").innerHTML = "<b>" + a.paterno + " " + a.materno + " " + a.nombres + "</b> · 1° Semestre · Ciberseguridad";
+  construir();
+  window.scrollTo(0,0);
+});
+
+/* ---------- Examen ---------- */
+function construir(){
+  const f = $("formExamen");
+  f.innerHTML = "";
+  PREGUNTAS.forEach((p,i) => {
+    const d = document.createElement("div");
+    d.className = "pregunta"; d.id = "p"+i;
+    let h = '<span class="num">'+(i+1)+'</span><span class="tema">'+p.t+'</span><p class="enun">'+p.q+'</p>';
+    p.o.forEach((op,j) => {
+      h += '<label class="opcion"><input type="radio" name="q'+i+'" value="'+j+'"><b>'+LETRAS[j]+')</b><span>'+op+'</span></label>';
+    });
+    d.innerHTML = h;
+    f.appendChild(d);
+  });
+  f.addEventListener("change", e => {
+    if(e.target.type !== "radio") return;
+    const i = +e.target.name.slice(1);
+    respuestas[i] = +e.target.value;
+    const caja = $("p"+i);
+    caja.classList.remove("falta");
+    caja.querySelectorAll(".opcion").forEach(l => l.classList.toggle("sel", l.querySelector("input").checked));
+    actualizarProgreso();
+  });
+}
+
+function actualizarProgreso(){
+  const n = respuestas.filter(r => r !== null).length;
+  $("barra").style.width = (n/PREGUNTAS.length*100) + "%";
+  $("txtProgreso").textContent = n + " de " + PREGUNTAS.length + " contestadas";
+}
+
+window.addEventListener("beforeunload", e => {
+  if(alumno && !$("examen").classList.contains("oculto")){ e.preventDefault(); e.returnValue = ""; }
+});
+
+$("btnEnviar").addEventListener("click", () => {
+  const faltan = respuestas.map((r,i) => r === null ? i : -1).filter(i => i >= 0);
+  if(faltan.length){
+    faltan.forEach(i => $("p"+i).classList.add("falta"));
+    $("errorExamen").textContent = "Faltan " + faltan.length + " pregunta(s): " + faltan.map(i => i+1).join(", ");
+    $("p"+faltan[0]).scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  $("errorExamen").textContent = "";
+  $("modal").classList.remove("oculto");
+});
+$("btnCancelar").addEventListener("click", () => $("modal").classList.add("oculto"));
+$("btnConfirmar").addEventListener("click", enviar);
+
+/* ---------- Calificación y envío ---------- */
+async function enviar(){
+  $("btnConfirmar").disabled = true;
+  $("modal").classList.add("oculto");
+
+  const aciertos = respuestas.reduce((s,r,i) => s + (r === _K[i] ? 1 : 0), 0);
+  const calificacion = Math.round(aciertos / PREGUNTAS.length * 100) / 10;
+  const minutos = Math.round((Date.now() - inicio) / 6000) / 10;
+
+  $("examen").classList.add("oculto");
+  $("resultado").classList.remove("oculto");
+  $("resNombre").textContent = alumno.paterno + " " + alumno.materno + " " + alumno.nombres;
+  $("resCal").textContent = calificacion.toFixed(1);
+  $("resCal").classList.toggle("reprob", calificacion < 6);
+  $("resAciertos").textContent = aciertos + " de " + PREGUNTAS.length + " aciertos";
+  window.scrollTo(0,0);
+  marcarEnviado(alumno, calificacion.toFixed(1));
+
+  const datos = {
+    examen: EXAMEN, semestre: SEMESTRE, carrera: CARRERA,
+    paterno: alumno.paterno, materno: alumno.materno, nombres: alumno.nombres,
+    respuestas: respuestas.map(r => LETRAS[r]).join(""),
+    aciertosCliente: aciertos, calificacionCliente: calificacion,
+    minutos: minutos, agente: navigator.userAgent.slice(0,120)
+  };
+
+  const est = $("resEstado");
+  if(!SCRIPT_URL || SCRIPT_URL.indexOf("http") !== 0){
+    est.className = "estado mal";
+    est.textContent = "No hay conexión configurada con Google Sheets. Muestra esta pantalla a tu docente.";
+    return;
+  }
+  try{
+    await fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(datos) });
+    est.className = "estado ok";
+    est.textContent = "Calificación enviada a la lista del docente. Puedes cerrar esta página.";
+  }catch(err){
+    est.className = "estado mal";
+    est.textContent = "No se pudo enviar (sin internet). No cierres la página; toma captura y muéstrala a tu docente.";
+  }
+}
+</script>
+</body>
+</html>
